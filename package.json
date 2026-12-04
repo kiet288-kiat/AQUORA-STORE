@@ -1,0 +1,22 @@
+{
+  "name": "aquora-store",
+  "version": "1.0.0",
+  "description": "AQUORA premium bottle e-commerce storefront",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"No automated tests configured\""
+  },
+  "keywords": ["ecommerce", "express", "ejs", "bottles"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
