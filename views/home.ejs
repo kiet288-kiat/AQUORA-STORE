@@ -1,25 +1,37 @@
 <%- include('partials/header') %>
+<% const heroProduct = products.find(function(product){ return product.id === 1; }); %>
 <section class="hero">
   <div class="hero-copy">
     <p class="eyebrow">NGHI THỨC MỖI NGÀY</p>
     <h1 class="hero-slogan"><strong>Chứa điều bạn cần.</strong><br><em>Chất điều bạn muốn.</em></h1>
     <p class="hero-description">Phiên bản Cozy Bear của AQUORA được khoác áo Giáng Sinh — ấm áp, dễ thương và giữ nhiệt suốt mọi hành trình mùa lễ.</p>
-    <div class="hero-actions"><a class="button button-dark" href="/products">Khám phá bộ sưu tập</a><button class="text-button quick-add" data-id="1">Thêm vào giỏ hàng <span>— 199.000đ</span></button></div>
+    <div class="hero-actions"><a class="button button-dark" href="/products">Khám phá bộ sưu tập</a><button class="text-button quick-add" data-id="1">Thêm vào giỏ hàng <span>— <%= heroProduct.price.toLocaleString('vi-VN') %>đ</span></button></div>
   </div>
   <div class="hero-visual">
     <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    <% if(heroProduct.isSaleActive){ %><span class="hero-sale-badge">CHRISTMAS SALE -<%= heroProduct.discountPercent %>%</span><% } %>
     <img src="/images/Cozy Bear Christmas Thermos.png" alt="AQUORA Cozy Bear Thermos phiên bản Giáng Sinh">
     <div class="hero-product-tag"><span>Phiên bản Giáng Sinh</span><strong>Cozy Bear Thermos</strong><small>750 ml · 18h giữ nhiệt</small></div>
   </div>
   <div class="hero-colors"><span>MÀU SẮC HIỆN CÓ</span><div><button class="color-dot active" style="--dot:#f1ede2" aria-label="Kem" data-color="Cream"></button><button class="color-dot" style="--dot:#a93432" aria-label="Đỏ" data-color="Red"></button><button class="color-dot" style="--dot:#e89a82" aria-label="Đào" data-color="Peach"></button></div></div>
+</section>
+<section class="christmas-banner" data-start="<%= saleStatus.startTimestamp %>" data-end="<%= saleStatus.endTimestamp %>">
+  <div>
+    <p>AQUORA CHRISTMAS SALE</p>
+    <h2>Giáng Sinh thêm ấm – Ưu đãi thêm chất</h2>
+  </div>
+  <div class="christmas-banner-meta">
+    <strong>05.12 – 12.12.2026</strong>
+    <div class="christmas-countdown" aria-label="Thời gian chương trình"><span data-unit="days">00</span><small>Ngày</small><span data-unit="hours">00</span><small>Giờ</small><span data-unit="minutes">00</span><small>Phút</small><span data-unit="seconds">00</span><small>Giây</small></div>
+  </div>
 </section>
 
 <section class="benefits"><article><span>01</span><h3>Giữ nhiệt lâu dài</h3><p>Đồ uống mát hoặc ấm suốt cả ngày.</p></article><article><span>02</span><h3>Chất liệu an toàn</h3><p>Inox không gỉ, không mùi, không BPA.</p></article><article><span>03</span><h3>Thiết kế bền vững</h3><p>Giảm chai nhựa dùng một lần mỗi ngày.</p></article></section>
 
 <section class="section product-section"><div class="section-heading"><div><p class="eyebrow">Chọn dành riêng cho bạn</p><h2>Bán chạy nhất</h2></div><a class="arrow-link" href="/products">Xem tất cả <span>→</span></a></div>
   <div class="product-grid"><% products.slice(0,4).forEach(function(product, index){ %><article class="product-card">
-    <a class="product-image" href="/product/<%= product.id %>"><% if(index === 0){ %><span class="badge">Bán chạy</span><% } %><img src="<%= product.image %>" alt="<%= product.name %>" onerror="this.src='/images/Cozy Bear Christmas Thermos.png'"></a>
-    <div class="product-info"><div><p class="product-category"><%= product.category %></p><h3><a href="/product/<%= product.id %>"><%= product.name %></a></h3></div><div class="product-price"><strong><%= product.price.toLocaleString('vi-VN') %>đ</strong><del><%= product.oldPrice.toLocaleString('vi-VN') %>đ</del></div></div>
+    <a class="product-image" href="/product/<%= product.id %>"><% if(product.isSaleActive){ %><span class="badge sale-badge">CHRISTMAS SALE <b>-<%= product.discountPercent %>%</b></span><% } else if(index === 0){ %><span class="badge">Bán chạy</span><% } %><img src="<%= product.image %>" alt="<%= product.name %>" onerror="this.src='/images/Cozy Bear Christmas Thermos.png'"></a>
+    <div class="product-info"><div><p class="product-category"><%= product.category %></p><h3><a href="/product/<%= product.id %>"><%= product.name %></a></h3></div><div class="product-price"><strong><%= product.price.toLocaleString('vi-VN') %>đ</strong><% if(product.isSaleActive){ %><del><%= product.regularPrice.toLocaleString('vi-VN') %>đ</del><% } %></div></div>
     <button class="card-add quick-add" data-id="<%= product.id %>" aria-label="Thêm <%= product.name %> vào giỏ">+</button>
   </article><% }) %></div>
 </section>

@@ -8,8 +8,8 @@
   </aside>
   <div class="catalog-main"><div class="catalog-toolbar"><p><strong><%= products.length %></strong> sản phẩm</p><select class="sort-products" aria-label="Sắp xếp"><option value="featured">Nổi bật</option><option value="low">Giá thấp đến cao</option><option value="high">Giá cao đến thấp</option></select></div>
     <div class="product-grid catalog-grid"><% products.forEach(function(product){ %><article class="product-card" data-name="<%= product.name.toLowerCase() %>" data-category="<%= product.category %>" data-price="<%= product.price %>">
-      <a class="product-image" href="/product/<%= product.id %>"><img src="<%= product.image %>" alt="<%= product.name %>" onerror="this.src='https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=90'"></a>
-      <div class="product-info"><div><p class="product-category"><%= product.category %></p><h3><a href="/product/<%= product.id %>"><%= product.name %></a></h3></div><div class="product-price"><strong><%= product.price.toLocaleString('vi-VN') %>đ</strong><del><%= product.oldPrice.toLocaleString('vi-VN') %>đ</del></div></div>
+      <a class="product-image" href="/product/<%= product.id %>"><% if(product.isSaleActive){ %><span class="badge sale-badge">CHRISTMAS SALE <b>-<%= product.discountPercent %>%</b></span><% } %><img src="<%= product.image %>" alt="<%= product.name %>" onerror="this.src='https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=90'"></a>
+      <div class="product-info"><div><p class="product-category"><%= product.category %></p><h3><a href="/product/<%= product.id %>"><%= product.name %></a></h3></div><div class="product-price"><strong><%= product.price.toLocaleString('vi-VN') %>đ</strong><% if(product.isSaleActive){ %><del><%= product.regularPrice.toLocaleString('vi-VN') %>đ</del><% } %></div></div>
       <button class="card-add quick-add" data-id="<%= product.id %>" aria-label="Thêm <%= product.name %> vào giỏ">+</button>
     </article><% }) %></div>
   </div>

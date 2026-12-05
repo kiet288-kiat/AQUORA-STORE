@@ -15,3 +15,18 @@ body{font-family:'Be Vietnam Pro','Segoe UI',sans-serif}
 .story{min-width:0}
 .story-copy{width:100%;min-width:0;box-sizing:border-box}
 @media(max-width:640px){.story{width:auto;max-width:none;margin-left:20px;margin-right:20px}.story-copy{width:100%;min-width:0;padding:45px 25px}.story-copy h2{width:100%;max-width:100%;font-size:32px;line-height:1.16}.story-copy h2 em{display:block;width:100%;max-width:100%;font-size:.94em;letter-spacing:0;word-spacing:.02em;line-height:1.22;white-space:normal;overflow-wrap:normal;text-wrap:balance}}
+.christmas-banner{max-width:1180px;margin:28px auto 0;padding:28px 36px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--sage-light);border:1px solid rgba(114,129,111,.18)}
+.christmas-banner>div:first-child p{margin:0 0 7px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--sage)}
+.christmas-banner h2{margin:0;font-family:'Be Vietnam Pro',sans-serif;font-size:26px;letter-spacing:-.035em}
+.christmas-banner-meta{text-align:right}
+.christmas-banner-meta>strong{display:block;margin-bottom:10px;font-size:13px;letter-spacing:.05em}
+.christmas-countdown{display:grid;grid-template-columns:repeat(4,42px);gap:7px}
+.christmas-countdown span{height:42px;border-radius:50%;background:white;display:grid;place-items:center;font-size:13px;font-weight:700}
+.christmas-countdown small{grid-row:2;font-size:8px;text-align:center;text-transform:uppercase;color:var(--sage);margin-top:-4px}
+.christmas-countdown.ended{opacity:.55}
+.sale-badge{display:flex;gap:5px;align-items:center;font-weight:800;color:var(--ink);background:var(--cream)}
+.sale-badge b{color:#a93432}
+.hero-sale-badge{position:absolute;z-index:4;top:32px;left:32px;padding:9px 12px;border-radius:999px;background:var(--cream);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.08em}
+.detail-badge{width:auto!important;height:auto!important;border-radius:999px!important;padding:9px 12px!important;white-space:nowrap;font-size:9px!important;font-weight:800}
+@media(max-width:1180px){.christmas-banner{margin-left:25px;margin-right:25px}}
+@media(max-width:640px){.christmas-banner{margin:20px 20px 0;padding:22px 20px;display:block}.christmas-banner h2{font-size:20px;line-height:1.25}.christmas-banner-meta{text-align:left;margin-top:18px}.christmas-countdown{grid-template-columns:repeat(4,46px)}}

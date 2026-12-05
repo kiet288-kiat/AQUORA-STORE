@@ -29,7 +29,6 @@
 
   let productsCache = null;
   const getProducts = async () => {
-    if (productsCache) return productsCache;
     const response = await fetch('/api/products');
     productsCache = await response.json();
     return productsCache;
@@ -138,10 +137,24 @@
     applyCatalogFilters();
   }
 
-  const renderCart = () => {
+  const renderCart = async () => {
     const cartItems = document.querySelector('.cart-items');
     if (!cartItems) return;
-    const cart = getCart();
+    let cart = getCart();
+    const products = await getProducts();
+    cart = cart.map(item => {
+      const product = products.find(entry => entry.id === Number(item.id));
+      if (!product) return null;
+      return {
+        ...item,
+        name: product.name,
+        price: product.price,
+        regularPrice: product.regularPrice,
+        image: product.image,
+        category: product.category
+      };
+    }).filter(Boolean);
+    saveCart(cart);
     const empty = document.querySelector('.cart-empty');
     const layout = document.querySelector('.cart-layout');
     if (!cart.length) {
@@ -202,12 +215,18 @@
   if (checkoutItems) {
     const cart = getCart();
     if (!cart.length) window.location.href = '/cart';
-    checkoutItems.innerHTML = cart.map(item => `<div class="checkout-item"><img src="${item.image}" alt="${item.name}"><span>${item.name}<br><small>${item.quantity} × ${item.color}</small></span><strong>${formatPrice(item.price * item.quantity)}</strong></div>`).join('');
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    document.querySelectorAll('.summary-subtotal').forEach(el => el.textContent = formatPrice(subtotal));
-    document.querySelectorAll('.summary-total-value').forEach(el => el.textContent = formatPrice(subtotal));
+    getProducts().then(products => {
+      const normalizedCart = cart.map(item => {
+        const product = products.find(entry => entry.id === Number(item.id));
+        return product ? { ...item, price: product.price, name: product.name, image: product.image } : null;
+      }).filter(Boolean);
+      checkoutItems.innerHTML = normalizedCart.map(item => `<div class="checkout-item"><img src="${item.image}" alt="${item.name}"><span>${item.name}<br><small>${item.quantity} × ${item.color}</small></span><strong>${formatPrice(item.price * item.quantity)}</strong></div>`).join('');
+      const subtotal = normalizedCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      document.querySelectorAll('.summary-subtotal').forEach(el => el.textContent = formatPrice(subtotal));
+      document.querySelectorAll('.summary-total-value').forEach(el => el.textContent = formatPrice(subtotal));
+    });
 
-    document.querySelector('#checkout-form')?.addEventListener('submit', (event) => {
+    document.querySelector('#checkout-form')?.addEventListener('submit', async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
       let valid = true;
@@ -227,10 +246,25 @@
         form.querySelector('.error-input')?.focus();
         return;
       }
-      const orderCode = 'AQ' + String(Date.now()).slice(-8);
-      localStorage.removeItem(CART_KEY);
-      localStorage.setItem('aquora_last_order', orderCode);
-      window.location.href = '/success';
+      try {
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: getCart() })
+        });
+        if (!response.ok) {
+          toast('Không thể xác nhận giỏ hàng. Vui lòng thử lại.');
+          return;
+        }
+        const result = await response.json();
+        const orderCode = 'AQ' + String(Date.now()).slice(-8);
+        localStorage.removeItem(CART_KEY);
+        localStorage.setItem('aquora_last_order', orderCode);
+        localStorage.setItem('aquora_last_order_total', String(result.total));
+        window.location.href = '/success';
+      } catch (_) {
+        toast('Không thể kết nối máy chủ thanh toán');
+      }
     });
   }
 
@@ -262,6 +296,32 @@
       if (tag) tag.textContent = 'Cozy Bear · ' + vietnameseColor;
     });
   });
+
+  const christmasBanner = document.querySelector('.christmas-banner');
+  if (christmasBanner) {
+    const start = Number(christmasBanner.dataset.start);
+    const end = Number(christmasBanner.dataset.end);
+    const countdown = christmasBanner.querySelector('.christmas-countdown');
+    const updateCountdown = () => {
+      const now = Date.now();
+      const target = now < start ? start : end;
+      let remaining = Math.max(0, target - now);
+      if (now > end) remaining = 0;
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      const values = { days, hours, minutes, seconds };
+      Object.entries(values).forEach(([unit, value]) => {
+        const element = countdown.querySelector(`[data-unit="${unit}"]`);
+        if (element) element.textContent = String(value).padStart(2, '0');
+      });
+      if (now > end) countdown.classList.add('ended');
+      else countdown.classList.toggle('started', now >= start);
+    };
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
 
   updateCartCount();
 })();
