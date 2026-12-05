@@ -40,9 +40,10 @@
     if (!product) return;
     const cart = getCart();
     const selectedColor = color || product.color;
+    const selectedImage = product.colorImages?.[selectedColor] || product.image;
     const existing = cart.find(item => item.id === product.id && item.color === selectedColor);
     if (existing) existing.quantity += Number(quantity);
-    else cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, category: product.category, color: selectedColor, quantity: Number(quantity) });
+    else cart.push({ id: product.id, name: product.name, price: product.price, image: selectedImage, category: product.category, color: selectedColor, quantity: Number(quantity) });
     saveCart(cart);
     toast(product.name + ' đã được thêm vào giỏ');
   };
@@ -80,7 +81,19 @@
     button.addEventListener('click', () => {
       document.querySelectorAll('.detail-color').forEach(item => item.classList.remove('active'));
       button.classList.add('active');
-      document.querySelector('.selected-color').textContent = button.dataset.color;
+      const vietnameseColor = { Cream: 'Kem', Red: 'Đỏ', Peach: 'Đào' }[button.dataset.color] || button.dataset.color;
+      document.querySelector('.selected-color').textContent = vietnameseColor;
+      const detailImage = document.querySelector('.detail-product-image');
+      if (detailImage) {
+        try {
+          const colorImages = JSON.parse(detailImage.dataset.colorImages || '{}');
+          const nextImage = colorImages[button.dataset.color];
+          if (nextImage) {
+            detailImage.src = nextImage;
+            detailImage.alt = `AQUORA Cozy Bear Thermos màu ${button.dataset.color === 'Red' ? 'đỏ' : button.dataset.color === 'Peach' ? 'cam' : 'kem'}`;
+          }
+        } catch (_) {}
+      }
     });
   });
 
@@ -150,7 +163,7 @@
         name: product.name,
         price: product.price,
         regularPrice: product.regularPrice,
-        image: product.image,
+        image: product.colorImages?.[item.color] || item.image || product.image,
         category: product.category
       };
     }).filter(Boolean);
@@ -168,7 +181,7 @@
     cartItems.innerHTML = cart.map((item, index) => `
       <article class="cart-item" data-index="${index}">
         <img src="${item.image}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=90'">
-        <div><h3>${item.name}</h3><small>Màu: ${item.color}</small></div>
+        <div><h3>${item.name}</h3><small>Màu: ${({ Cream: 'Kem', Red: 'Đỏ', Peach: 'Đào' })[item.color] || item.color}</small></div>
         <div class="quantity-control"><button type="button" class="cart-minus">−</button><input value="${item.quantity}" min="1" max="99" aria-label="Số lượng"><button type="button" class="cart-plus">+</button></div>
         <button class="remove-item" type="button" aria-label="Xóa ${item.name}">×</button>
         <div class="cart-item-price"><strong>${formatPrice(item.price * item.quantity)}</strong></div>
@@ -218,7 +231,7 @@
     getProducts().then(products => {
       const normalizedCart = cart.map(item => {
         const product = products.find(entry => entry.id === Number(item.id));
-        return product ? { ...item, price: product.price, name: product.name, image: product.image } : null;
+        return product ? { ...item, price: product.price, name: product.name, image: product.colorImages?.[item.color] || item.image || product.image } : null;
       }).filter(Boolean);
       checkoutItems.innerHTML = normalizedCart.map(item => `<div class="checkout-item"><img src="${item.image}" alt="${item.name}"><span>${item.name}<br><small>${item.quantity} × ${item.color}</small></span><strong>${formatPrice(item.price * item.quantity)}</strong></div>`).join('');
       const subtotal = normalizedCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -288,11 +301,21 @@
       const heroVisual = document.querySelector('.hero-visual');
       const tag = document.querySelector('.hero-product-tag strong');
       const color = button.dataset.color;
+      const vietnameseColor = { Cream: 'Kem', Red: 'Đỏ', Peach: 'Đào' }[color] || color;
       if (heroVisual) {
         heroVisual.dataset.color = color;
         heroVisual.style.filter = 'none';
+        const heroImage = heroVisual.querySelector('.hero-product-image');
+        const heroImages = {
+          Cream: '/images/Cozy Bear Christmas Thermos.png',
+          Red: '/images/màu đỏ.webp',
+          Peach: '/images/cam.webp'
+        };
+        if (heroImage && heroImages[color]) {
+          heroImage.src = heroImages[color];
+          heroImage.alt = `AQUORA Cozy Bear Thermos màu ${vietnameseColor}`;
+        }
       }
-      const vietnameseColor = { Cream: 'Kem', Red: 'Đỏ', Peach: 'Đào' }[color] || color;
       if (tag) tag.textContent = 'Cozy Bear · ' + vietnameseColor;
     });
   });

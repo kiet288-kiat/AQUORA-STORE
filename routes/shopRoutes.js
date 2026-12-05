@@ -29,7 +29,7 @@ router.post("/api/checkout", (req, res) => {
     validatedItems.push({
       id: product.id,
       name: product.name,
-      image: product.image,
+      image: displayProduct.colorImages?.[item.color || product.color] || product.image,
       color: item.color || product.color,
       quantity,
       price: displayProduct.price,
