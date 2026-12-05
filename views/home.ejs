@@ -1,22 +1,22 @@
 <%- include('partials/header') %>
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">THE EVERYDAY RITUAL</p>
-    <h1>Hydration,<br><em>beautifully</em> made.</h1>
+    <p class="eyebrow">NGHI THỨC MỖI NGÀY</p>
+    <h1 class="hero-slogan"><strong>Chứa điều bạn cần.</strong><br><em>Chất điều bạn muốn.</em></h1>
     <p class="hero-description">Phiên bản Cozy Bear của AQUORA được khoác áo Giáng Sinh — ấm áp, dễ thương và giữ nhiệt suốt mọi hành trình mùa lễ.</p>
-    <div class="hero-actions"><a class="button button-dark" href="/products">Explore collection</a><button class="text-button quick-add" data-id="1">Add to cart <span>— 199.000đ</span></button></div>
+    <div class="hero-actions"><a class="button button-dark" href="/products">Khám phá bộ sưu tập</a><button class="text-button quick-add" data-id="1">Thêm vào giỏ hàng <span>— 199.000đ</span></button></div>
   </div>
   <div class="hero-visual">
     <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
     <img src="/images/Cozy Bear Christmas Thermos.png" alt="AQUORA Cozy Bear Thermos phiên bản Giáng Sinh">
     <div class="hero-product-tag"><span>Phiên bản Giáng Sinh</span><strong>Cozy Bear Thermos</strong><small>750 ml · 18h giữ nhiệt</small></div>
   </div>
-  <div class="hero-colors"><span>AVAILABLE COLORS</span><div><button class="color-dot active" style="--dot:#f1ede2" aria-label="Cream" data-color="Cream"></button><button class="color-dot" style="--dot:#a93432" aria-label="Red" data-color="Red"></button><button class="color-dot" style="--dot:#e89a82" aria-label="Peach" data-color="Peach"></button></div></div>
+  <div class="hero-colors"><span>MÀU SẮC HIỆN CÓ</span><div><button class="color-dot active" style="--dot:#f1ede2" aria-label="Kem" data-color="Cream"></button><button class="color-dot" style="--dot:#a93432" aria-label="Đỏ" data-color="Red"></button><button class="color-dot" style="--dot:#e89a82" aria-label="Đào" data-color="Peach"></button></div></div>
 </section>
 
 <section class="benefits"><article><span>01</span><h3>Giữ nhiệt lâu dài</h3><p>Đồ uống mát hoặc ấm suốt cả ngày.</p></article><article><span>02</span><h3>Chất liệu an toàn</h3><p>Inox không gỉ, không mùi, không BPA.</p></article><article><span>03</span><h3>Thiết kế bền vững</h3><p>Giảm chai nhựa dùng một lần mỗi ngày.</p></article></section>
 
-<section class="section product-section"><div class="section-heading"><div><p class="eyebrow">Curated for you</p><h2>Best sellers</h2></div><a class="arrow-link" href="/products">Xem tất cả <span>→</span></a></div>
+<section class="section product-section"><div class="section-heading"><div><p class="eyebrow">Chọn dành riêng cho bạn</p><h2>Bán chạy nhất</h2></div><a class="arrow-link" href="/products">Xem tất cả <span>→</span></a></div>
   <div class="product-grid"><% products.slice(0,4).forEach(function(product, index){ %><article class="product-card">
     <a class="product-image" href="/product/<%= product.id %>"><% if(index === 0){ %><span class="badge">Bán chạy</span><% } %><img src="<%= product.image %>" alt="<%= product.name %>" onerror="this.src='/images/Cozy Bear Christmas Thermos.png'"></a>
     <div class="product-info"><div><p class="product-category"><%= product.category %></p><h3><a href="/product/<%= product.id %>"><%= product.name %></a></h3></div><div class="product-price"><strong><%= product.price.toLocaleString('vi-VN') %>đ</strong><del><%= product.oldPrice.toLocaleString('vi-VN') %>đ</del></div></div>
@@ -24,5 +24,5 @@
   </article><% }) %></div>
 </section>
 
-<section class="story" id="story"><div class="story-image"><img src="/images/Cozy Bear Christmas Thermos.png" alt="Câu chuyện AQUORA"></div><div class="story-copy"><p class="eyebrow">Our philosophy</p><h2>Nước uống đơn giản.<br><em>Sống thật trọn vẹn.</em></h2><p>AQUORA tin rằng những vật dụng hằng ngày có thể vừa đẹp, vừa hữu dụng và vừa thân thiện với hành tinh. Mỗi sản phẩm là sự cân bằng giữa công năng, thẩm mỹ và trách nhiệm.</p><a class="arrow-link" href="/products">Khám phá AQUORA <span>→</span></a></div></section>
+<section class="story" id="story"><div class="story-image"><img src="/images/Cozy Bear Christmas Thermos.png" alt="Câu chuyện AQUORA"></div><div class="story-copy"><p class="eyebrow">Triết lý của chúng tôi</p><h2>Nước uống đơn giản.<br><em>Sống thật trọn vẹn.</em></h2><p>AQUORA tin rằng những vật dụng hằng ngày có thể vừa đẹp, vừa hữu dụng và vừa thân thiện với hành tinh. Mỗi sản phẩm là sự cân bằng giữa công năng, thẩm mỹ và trách nhiệm.</p><a class="arrow-link" href="/products">Khám phá AQUORA <span>→</span></a></div></section>
 <%- include('partials/footer') %>

@@ -258,7 +258,8 @@
         heroVisual.dataset.color = color;
         heroVisual.style.filter = 'none';
       }
-      if (tag) tag.textContent = 'Winter Buddy · ' + color;
+      const vietnameseColor = { Cream: 'Kem', Red: 'Đỏ', Peach: 'Đào' }[color] || color;
+      if (tag) tag.textContent = 'Cozy Bear · ' + vietnameseColor;
     });
   });
 
